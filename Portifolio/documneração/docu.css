@@ -1,0 +1,260 @@
+/* Paleta de Cores e Variáveis do Projeto Original NEO-PROD V3.0 */
+:root {
+    --bg-dark: #0A0A1F;
+    --accent-neon: #00FFFF; /* Ciano Neon */
+    --text-light: #E0FFFF;
+    --secondary-neon: #FF00FF; /* Magenta/Roxo Neon */
+    --border-glow: rgba(0, 255, 255, 0.4);
+    
+    /* Fontes */
+    --font-abnt: 'Times New Roman', Times, serif; /* Fonte ABNT para corpo */
+    --font-futurista: 'Orbitron', sans-serif; /* Fonte Futurista para títulos (Decoração) */
+}
+
+/* 1. Reset e Fundo Futurista */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-abnt);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Importante para o carrossel */
+}
+
+/* 2. Estrutura do Slide Container */
+.slide-container {
+    width: 90vw;
+    height: 85vh;
+    position: relative;
+    overflow: hidden; /* Oculta slides não ativos */
+    border: 2px solid var(--accent-neon);
+    box-shadow: 0 0 40px var(--border-glow); /* Brilho neon na borda */
+    background: #1a1a38; /* Fundo do slide */
+    border-radius: 8px;
+}
+
+.slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Animação suave */
+}
+
+.slide {
+    min-width: 100%; /* Cada slide ocupa 100% do container */
+    height: 100%;
+    padding: 5vh 8vw; /* Padding interno para simular margem ABNT/Design */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    /* Linha tracejada de separação futurista */
+    background-image: linear-gradient(to right, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 100% 50px;
+}
+
+/* 3. Estilos ABNT/Futurista no Conteúdo */
+
+/* Títulos de Slide (Simula Títulos de Seção ABNT) */
+.titulo-secao-slide {
+    font-family: var(--font-futurista);
+    font-size: 2.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    color: var(--secondary-neon);
+    text-shadow: 0 0 10px var(--secondary-neon); /* Efeito Neon */
+    border-bottom: 3px solid rgba(255, 0, 255, 0.5);
+    padding-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+/* Subtítulos (Simula Subseções ABNT) */
+.subtitulo-secao-slide {
+    font-family: var(--font-abnt); /* ABNT Padrão */
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    color: var(--accent-neon);
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+}
+
+/* Parágrafos Padrão ABNT */
+.paragrafo-abnt {
+    font-family: var(--font-abnt);
+    font-size: 1.1em;
+    text-align: justify;
+    line-height: 1.5; /* Espaçamento ABNT */
+    margin-bottom: 15px;
+    text-indent: 1.25cm; /* Recuo de parágrafo ABNT */
+}
+
+/* Lista ABNT/Alíneas */
+.lista-abnt-slide {
+    font-family: var(--font-abnt);
+    font-size: 1.1em;
+    list-style-type: none;
+    padding-left: 1.5em;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.lista-abnt-slide li {
+    position: relative;
+    margin-bottom: 8px;
+}
+
+/* Marcador futurista */
+.lista-abnt-slide li::before {
+    content: ' > ';
+    position: absolute;
+    left: -1.5em;
+    color: var(--accent-neon);
+    text-shadow: 0 0 5px var(--accent-neon);
+    font-family: var(--font-futurista);
+}
+
+/* 4. Estilos da Capa/Título (Slide 1) */
+.capa-abnt {
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+}
+
+.slide-titulo-principal {
+    font-family: var(--font-abnt);
+    font-size: 1.5em;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.slide-subtitulo {
+    font-family: var(--font-abnt);
+    font-size: 1.2em;
+    margin-top: 20px;
+}
+
+.slide-titulo-projeto {
+    font-family: var(--font-futurista);
+    font-size: 3em;
+    color: var(--accent-neon);
+    text-shadow: 0 0 20px var(--accent-neon);
+    margin: 50px 0;
+    letter-spacing: 3px;
+}
+
+.info-capa {
+    font-size: 1.1em;
+    font-family: var(--font-abnt);
+}
+
+/* 5. Estilos de Navegação e Rodapé */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: var(--accent-neon);
+    padding: 15px;
+    font-size: 1.5em;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--border-glow);
+}
+
+.nav-btn:hover {
+    background: var(--secondary-neon);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px var(--secondary-neon);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.slide-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    font-family: var(--font-futurista);
+    font-size: 0.9em;
+}
+
+.progress-bar-container {
+    flex-grow: 1;
+    height: 5px;
+    margin: 0 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-neon) 0%, var(--secondary-neon) 100%);
+    transition: width 0.8s ease-in-out;
+    border-radius: 5px;
+    box-shadow: 0 0 5px var(--accent-neon);
+}
+
+/* 6. Estilos do Link Canva */
+.link-canva-container {
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px;
+    border: 1px dashed var(--secondary-neon);
+    background-color: rgba(255, 0, 255, 0.05);
+    border-radius: 5px;
+}
+
+.link-canva-titulo {
+    font-family: var(--font-futurista);
+    color: var(--secondary-neon);
+    font-size: 1.1em;
+    margin-bottom: 15px;
+}
+
+.cta-link-canva {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 2px solid var(--secondary-neon);
+    color: var(--secondary-neon);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.4);
+    transition: background-color 0.4s, color 0.4s, box-shadow 0.4s;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.cta-link-canva:hover {
+    background-color: var(--secondary-neon);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--secondary-neon);
+}
+
+.nota-abnt-style {
+    font-size: 0.8em;
+    margin-top: 10px;
+    text-indent: 0; /* Remove recuo ABNT para notas/referências */
+    color: rgba(255, 255, 255, 0.6);
+}
