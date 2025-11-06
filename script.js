@@ -321,10 +321,16 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const targetElement = document.querySelector(this.getAttribute('href'));
-            if (targetElement) {
-                window.scrollTo({
-                    top: targetElement.offsetTop - 70, // Ajusta pela altura do header fixo
+            
+            // Get the href value
+            const href = this.getAttribute('href');
+            
+            // Check if href is just # or empty
+            if (href === '#' || !href) return;
+            
+            const section = document.querySelector(href);
+            if (section) {
+                section.scrollIntoView({
                     behavior: 'smooth'
                 });
             }
@@ -392,47 +398,81 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    
-    function generateBotResponse(text) {
-        const lowerText = text.toLowerCase();
 
-        // TODO: Conectar aqui o chat do Igor
-
-        
-
-        //
-        
-        if (lowerText.includes('olá') || lowerText.includes('oi') || lowerText.includes('suporte')) {
-            return 'Bem-vindo(a) ao Suporte NEO-AI. Eu sou um modelo de IA de Nível 1. Por favor, descreva seu problema técnico com clareza. (Ex: "latência na rede", "não consigo logar", "problema no AR")';
-        } 
-        
-        else if (lowerText.includes('latência') || lowerText.includes('lento') || lowerText.includes('desempenho')) {
-            return 'Diagnóstico de Latência: 1. Reinicie seu roteador e o Núcleo. 2. Tente mudar o canal de frequência (5GHz recomendado). 3. Verifique o uso de banda em segundo plano. Se o problema for persistente, revise as Especificações de Conectividade na Seção 09.';
-        } 
-        
-        else if (lowerText.includes('conexão') || lowerText.includes('conectar') || lowerText.includes('rede')) {
-            return 'Falha de Conexão: 1. Certifique-se de que o cabo UQP (Universal Quantum Port) esteja firmemente inserido. 2. Verifique o status do seu LEO Satellite Link. 3. Se estiver usando Wi-Fi neural, tente esquecer a rede e reconectar.';
-        } 
-        
-        else if (lowerText.includes('senha') || lowerText.includes('acesso') || lowerText.includes('logar')) {
-            return 'Problema de Acesso: Para resetar a senha, use a função de "Recuperação Neural" na tela de login. Se não funcionar, confira se o seu Plano Alpha/Beta está ativo na Seção 08. Lembre-se, não forneça senhas aqui.';
-        } 
-        
-        else if (lowerText.includes('hardware') || lowerText.includes('display') || lowerText.includes('tela') || lowerText.includes('ar')) {
-            return 'Problema de Display/AR: 1. Tente a recalibração de potência no Simulador AR (Seção 07). 2. Verifique se há atualizações pendentes do Aura OS 4.1. 3. Se for um erro visual, limpe o sensor holográfico.';
-        }
-        
-        else if (lowerText.includes('falar com humano') || lowerText.includes('nível 2') || lowerText.includes('não resolveu')) {
-            return 'Entendido. Encaminhando para um Agente de Suporte de Nível 2. Por favor, preencha o formulário de Contato detalhado na Seção 14 para que possamos analisar sua matriz de dados diretamente.';
-        } 
-        
-        else if (lowerText.includes('obrigado') || lowerText.includes('resolvido')) {
-            return 'Missão concluída. Fico feliz em ter ajudado! Lembre-se, a Matriz está sempre evoluindo.';
-        } 
-        
-        else {
-            return 'Não consegui diagnosticar o problema com esta descrição. Por favor, use termos mais técnicos como: "conexão", "latência", "acesso" ou "display". Se o problema for complexo, consulte a seção "Dúvidas Frequentes" ou "Contato" para um Help Desk de Nível 2.';
+    async function generateBotResponse(text) {
+        try {
+            const response = await chatnet(text);
+            return response || "Desculpe, não consegui processar sua mensagem.";
+        } catch (error) {
+            console.error("Erro:", error);
+            return "Ocorreu um erro na comunicação com o chatbot.";
         }
     }
 
+    const API_KEY = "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";
+
+    async function chatnet(prompt, model = "openai/gpt-4o-mini") {
+        const headers = {
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type": "application/json"
+        };
+
+        const data = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": "Você é um assistente útil."},
+                {"role": "user", "content": prompt}
+            ]
+        };
+
+        try {
+            const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                method: 'POST',
+                headers: headers,
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                const result = await response.json();
+                try {
+                    return result.choices[0].message.content;
+                } catch (error) {
+                    return "Não consegui interpretar a resposta do modelo.";
+                }
+            } else {
+                console.error(`Erro ${response.status}: ${await response.text()}`);
+                return null;
+            }
+        } catch (error) {
+            console.error("Erro na requisição:", error);
+            return null;
+        }
+    }
+
+    // Atualizar a função processUserInput para usar o chatnet
+    async function processUserInput() {
+        if (!userInput || !chatBody) return;
+        
+        const text = userInput.value.trim();
+        if (text === '') return;
+
+        appendMessage('user', text);
+        userInput.value = '';
+
+        const botResponse = await generateBotResponse(text);
+        appendMessage('bot', botResponse);
+    }
+
+    // Atualizar os event listeners
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => processUserInput());
+    }
+    if (userInput) {
+        userInput.addEventListener('keypress', async (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                await processUserInput();
+            }
+        });
+    }
 });
