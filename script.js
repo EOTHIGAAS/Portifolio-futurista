@@ -321,24 +321,16 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            
-            // Get the href value
-            const href = this.getAttribute('href');
-            
-            // Check if href is just # or empty
-            if (href === '#' || !href) return;
-            
-            const section = document.querySelector(href);
-            if (section) {
-                section.scrollIntoView({
+            const targetElement = document.querySelector(this.getAttribute('href'));
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70, // Ajusta pela altura do header fixo
                     behavior: 'smooth'
                 });
             }
         });
     });
 
-
-   
     const chatbotBtn = document.getElementById('chatbot-button');
     const chatbotWindow = document.getElementById('chatbot-window');
     const closeChatBtn = document.querySelector('.close-chat-btn');
@@ -409,7 +401,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    const API_KEY = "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";
+    const API_KEY = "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"
 
     async function chatnet(prompt, model = "openai/gpt-4o-mini") {
         const headers = {
